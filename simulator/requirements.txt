@@ -3,4 +3,4 @@
 # Pytest is the only simulator test dependency:
 #
 #   python -m pytest
-pytest>=8.0
+pytest>=9.1.0
