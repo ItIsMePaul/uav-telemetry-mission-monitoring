@@ -1,0 +1,6 @@
+# Runtime code uses only the Python standard library.
+#
+# Pytest is the only simulator test dependency:
+#
+#   python -m pytest
+pytest>=8.0

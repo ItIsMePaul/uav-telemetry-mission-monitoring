@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest an improvement within project scope.
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: components
+    attributes:
+      label: Affected components
+      multiple: true
+      options:
+        - Simulator
+        - Backend
+        - Database
+        - Frontend
+        - Contracts
+        - Documentation
+        - CI
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope and safety confirmation
+      options:
+        - label: This request is for simulation, telemetry monitoring, diagnostics, visualization, or documentation.
+          required: true
+        - label: This request does not add real-world UAV control, targeting, weapons integration, or safety-critical automation.
+          required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: What must be true when this is complete?
+    validations:
+      required: true

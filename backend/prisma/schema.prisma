@@ -1,0 +1,209 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MissionStatus {
+  CREATED
+  RUNNING
+  PAUSED
+  COMPLETED
+  FAILED
+  ABORTED
+}
+
+enum DroneStatus {
+  IDLE
+  ACTIVE
+  OFFLINE
+  MAINTENANCE
+}
+
+enum FlightMode {
+  IDLE
+  TAKEOFF
+  MISSION
+  RETURN_HOME
+  LANDING
+  LANDED
+}
+
+enum ConnectionStatus {
+  ONLINE
+  DEGRADED
+  LOST
+}
+
+enum GpsFixType {
+  NO_FIX
+  TWO_D
+  THREE_D
+}
+
+enum AlertType {
+  LOW_BATTERY
+  CRITICAL_BATTERY
+  GEOFENCE_BREACH
+  LOST_TELEMETRY
+  HIGH_TEMPERATURE
+  LOW_SIGNAL
+  GPS_WEAK
+  DRONE_LIMIT_EXCEEDED
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+model DroneTypeProfile {
+  code            String   @id
+  displayName     String
+  platformClass   String
+  description     String?
+  limits          Json
+  battery         Json
+  alertThresholds Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  drones Drone[]
+}
+
+model Drone {
+  id        String      @id
+  callsign  String
+  model     String?
+  typeCode  String
+  status    DroneStatus @default(IDLE)
+
+  lastSeenAt              DateTime?
+  lastLat                 Float?
+  lastLon                 Float?
+  lastBatteryPct          Float?
+  lastSignalQualityPct    Float?
+  lastConnectionStatus    ConnectionStatus?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  typeProfile DroneTypeProfile @relation(fields: [typeCode], references: [code])
+  missions    Mission[]
+  telemetry   TelemetryPoint[]
+  alerts      Alert[]
+
+  @@index([typeCode])
+  @@index([status])
+  @@index([lastSeenAt])
+}
+
+model FleetMission {
+  id          String        @id
+  name        String
+  description String?
+  status      MissionStatus @default(CREATED)
+  startTime   DateTime?
+  endTime     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  missions Mission[]
+
+  @@index([status])
+  @@index([startTime])
+}
+
+model Mission {
+  id             String        @id
+  fleetMissionId String?
+  droneId        String
+  name           String
+  routeName      String?
+  scenarioName   String?
+  status         MissionStatus @default(CREATED)
+  startTime      DateTime?
+  endTime        DateTime?
+  totalDistanceM Float         @default(0)
+  alertCount     Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  fleetMission FleetMission?    @relation(fields: [fleetMissionId], references: [id])
+  drone        Drone            @relation(fields: [droneId], references: [id])
+  telemetry    TelemetryPoint[]
+  alerts       Alert[]
+
+  @@index([fleetMissionId])
+  @@index([droneId])
+  @@index([status])
+  @@index([startTime])
+}
+
+model TelemetryPoint {
+  id               String           @id @default(uuid())
+  missionId        String
+  droneId          String
+  timestamp        DateTime
+  lat              Float
+  lon              Float
+  altitudeM        Float
+  speedMps         Float
+  verticalSpeedMps Float
+  headingDeg       Float
+  batteryPct       Float
+  temperatureC     Float
+  signalQualityPct Float
+  gpsSatellites    Int
+  gpsFixType       GpsFixType
+  flightMode       FlightMode
+  connectionStatus ConnectionStatus
+  armed            Boolean
+  createdAt        DateTime         @default(now())
+
+  mission Mission @relation(fields: [missionId], references: [id])
+  drone   Drone   @relation(fields: [droneId], references: [id])
+
+  @@index([missionId, timestamp])
+  @@index([droneId, timestamp])
+  @@index([missionId, droneId, timestamp])
+  @@index([timestamp])
+}
+
+model Alert {
+  id         String        @id @default(uuid())
+  missionId  String
+  droneId    String
+  type       AlertType
+  severity   AlertSeverity
+  message    String
+  timestamp  DateTime
+  resolved   Boolean       @default(false)
+  resolvedAt DateTime?
+  createdAt  DateTime      @default(now())
+
+  mission Mission @relation(fields: [missionId], references: [id])
+  drone   Drone   @relation(fields: [droneId], references: [id])
+
+  @@index([missionId])
+  @@index([droneId])
+  @@index([missionId, droneId])
+  @@index([type])
+  @@index([severity])
+  @@index([resolved])
+}
+
+model Geofence {
+  id          String   @id @default(uuid())
+  name        String
+  polygonJson Json
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([active])
+}

@@ -1,0 +1,49 @@
+{
+  "backendUrl": "http://localhost:3000",
+  "updateIntervalMs": 1000,
+  "mode": "SINGLE_RANDOM",
+  "randomSeed": 12345,
+  "area": {
+    "centerLat": 49.8397,
+    "centerLon": 24.0297,
+    "maxRadiusM": 1800
+  },
+  "drones": [
+    {
+      "missionId": "mission-001",
+      "droneId": "uav-001",
+      "callsign": "UAV Alpha",
+      "typeProfileId": "LIGHT_QUAD_RECON",
+      "start": {
+        "lat": 49.8397,
+        "lon": 24.0297,
+        "altitudeM": 100,
+        "headingDeg": 70,
+        "speedMps": 12,
+        "batteryPct": 96
+      }
+    }
+  ],
+  "forcedEventsByDrone": {
+    "uav-001": [
+      {
+        "atSecond": 40,
+        "type": "LOW_SIGNAL",
+        "durationSec": 25,
+        "targetSignalQualityPct": 34
+      },
+      {
+        "atSecond": 70,
+        "type": "SIGNAL_LOSS",
+        "durationSec": 20,
+        "targetSignalQualityPct": 10
+      },
+      {
+        "atSecond": 100,
+        "type": "RECOVER_SIGNAL",
+        "targetSignalQualityPct": 95,
+        "targetGpsSatellites": 14
+      }
+    ]
+  }
+}

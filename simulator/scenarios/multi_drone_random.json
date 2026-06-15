@@ -1,0 +1,56 @@
+{
+  "backendUrl": "http://localhost:3000",
+  "updateIntervalMs": 1000,
+  "mode": "MULTI_DRONE_RANDOM",
+  "randomSeed": 24680,
+  "area": {
+    "centerLat": 49.8397,
+    "centerLon": 24.0297,
+    "maxRadiusM": 2200
+  },
+  "drones": [
+    {
+      "missionId": "mission-001",
+      "droneId": "uav-001",
+      "callsign": "UAV Alpha",
+      "typeProfileId": "LIGHT_QUAD_RECON",
+      "start": {
+        "lat": 49.8397,
+        "lon": 24.0297,
+        "altitudeM": 100,
+        "headingDeg": 70,
+        "speedMps": 12,
+        "batteryPct": 96
+      }
+    },
+    {
+      "missionId": "mission-002",
+      "droneId": "uav-002",
+      "callsign": "UAV Bravo",
+      "typeProfileId": "FIXED_WING_SURVEY",
+      "start": {
+        "lat": 49.842,
+        "lon": 24.031,
+        "altitudeM": 180,
+        "headingDeg": 160,
+        "speedMps": 18,
+        "batteryPct": 88
+      }
+    },
+    {
+      "missionId": "mission-003",
+      "droneId": "uav-003",
+      "callsign": "UAV Charlie",
+      "typeProfileId": "VTOL_FIXED_WING_MAPPING",
+      "start": {
+        "lat": 49.8379,
+        "lon": 24.0278,
+        "altitudeM": 130,
+        "headingDeg": 25,
+        "speedMps": 15,
+        "batteryPct": 92
+      }
+    }
+  ],
+  "forcedEventsByDrone": {}
+}

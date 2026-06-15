@@ -1,0 +1,154 @@
+{
+  "backendUrl": "http://localhost:3000",
+  "updateIntervalMs": 1000,
+  "mode": "MULTI_DRONE_STRESS_TEST",
+  "randomSeed": 10010,
+  "area": {
+    "centerLat": 49.8397,
+    "centerLon": 24.0297,
+    "maxRadiusM": 3000
+  },
+  "drones": [
+    {
+      "missionId": "mission-stress-001",
+      "droneId": "uav-001",
+      "callsign": "UAV Stress 01",
+      "typeProfileId": "LIGHT_QUAD_RECON",
+      "start": {
+        "lat": 49.8397,
+        "lon": 24.0297,
+        "altitudeM": 100,
+        "headingDeg": 70,
+        "speedMps": 12,
+        "batteryPct": 96
+      }
+    },
+    {
+      "missionId": "mission-stress-002",
+      "droneId": "uav-002",
+      "callsign": "UAV Stress 02",
+      "typeProfileId": "FIXED_WING_SURVEY",
+      "start": {
+        "lat": 49.842,
+        "lon": 24.031,
+        "altitudeM": 180,
+        "headingDeg": 160,
+        "speedMps": 22,
+        "batteryPct": 88
+      }
+    },
+    {
+      "missionId": "mission-stress-003",
+      "droneId": "uav-003",
+      "callsign": "UAV Stress 03",
+      "typeProfileId": "VTOL_FIXED_WING_MAPPING",
+      "start": {
+        "lat": 49.8379,
+        "lon": 24.0278,
+        "altitudeM": 130,
+        "headingDeg": 25,
+        "speedMps": 18,
+        "batteryPct": 92
+      }
+    },
+    {
+      "missionId": "mission-stress-004",
+      "droneId": "uav-004",
+      "callsign": "UAV Stress 04",
+      "typeProfileId": "HEXA_HEAVY_INSPECTION",
+      "start": {
+        "lat": 49.841,
+        "lon": 24.0268,
+        "altitudeM": 90,
+        "headingDeg": 250,
+        "speedMps": 9,
+        "batteryPct": 85
+      }
+    },
+    {
+      "missionId": "mission-stress-005",
+      "droneId": "uav-005",
+      "callsign": "UAV Stress 05",
+      "typeProfileId": "MICRO_QUAD_TRAINER",
+      "start": {
+        "lat": 49.8386,
+        "lon": 24.0334,
+        "altitudeM": 55,
+        "headingDeg": 310,
+        "speedMps": 6,
+        "batteryPct": 91
+      }
+    },
+    {
+      "missionId": "mission-stress-006",
+      "droneId": "uav-006",
+      "callsign": "UAV Stress 06",
+      "typeProfileId": "RELAY_UAV_SIM",
+      "start": {
+        "lat": 49.8442,
+        "lon": 24.0292,
+        "altitudeM": 220,
+        "headingDeg": 135,
+        "speedMps": 12,
+        "batteryPct": 89
+      }
+    },
+    {
+      "missionId": "mission-stress-007",
+      "droneId": "uav-007",
+      "callsign": "UAV Stress 07",
+      "typeProfileId": "LIGHT_QUAD_RECON",
+      "start": {
+        "lat": 49.8359,
+        "lon": 24.0308,
+        "altitudeM": 115,
+        "headingDeg": 40,
+        "speedMps": 11,
+        "batteryPct": 93
+      }
+    },
+    {
+      "missionId": "mission-stress-008",
+      "droneId": "uav-008",
+      "callsign": "UAV Stress 08",
+      "typeProfileId": "FIXED_WING_SURVEY",
+      "start": {
+        "lat": 49.8407,
+        "lon": 24.0368,
+        "altitudeM": 210,
+        "headingDeg": 280,
+        "speedMps": 24,
+        "batteryPct": 87
+      }
+    },
+    {
+      "missionId": "mission-stress-009",
+      "droneId": "uav-009",
+      "callsign": "UAV Stress 09",
+      "typeProfileId": "VTOL_FIXED_WING_MAPPING",
+      "start": {
+        "lat": 49.8431,
+        "lon": 24.0247,
+        "altitudeM": 160,
+        "headingDeg": 205,
+        "speedMps": 17,
+        "batteryPct": 90
+      }
+    },
+    {
+      "missionId": "mission-stress-010",
+      "droneId": "uav-010",
+      "callsign": "UAV Stress 10",
+      "typeProfileId": "HEXA_HEAVY_INSPECTION",
+      "start": {
+        "lat": 49.8368,
+        "lon": 24.0259,
+        "altitudeM": 100,
+        "headingDeg": 15,
+        "speedMps": 8,
+        "batteryPct": 86
+      }
+    }
+  ],
+  "forcedEventsByDrone": {}
+}

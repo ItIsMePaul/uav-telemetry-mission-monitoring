@@ -1,0 +1,10 @@
+{
+  "name": "UAV Telemetry",
+  "short_name": "UAV Monitor",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101214",
+  "theme_color": "#43D9D1",
+  "description": "Operator dashboard for UAV telemetry mission monitoring"
+}
+

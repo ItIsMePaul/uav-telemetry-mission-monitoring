@@ -1,0 +1,29 @@
+changelog:
+  categories:
+    - title: Features
+      labels:
+        - feature
+    - title: Bug Fixes
+      labels:
+        - bug
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Simulator
+      labels:
+        - simulator
+    - title: Backend
+      labels:
+        - backend
+    - title: Frontend
+      labels:
+        - frontend
+    - title: CI
+      labels:
+        - ci
+    - title: Other Changes
+      labels:
+        - "*"

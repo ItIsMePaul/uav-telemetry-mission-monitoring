@@ -1,0 +1,135 @@
+{
+  "backendUrl": "http://localhost:3000",
+  "updateIntervalMs": 1000,
+  "mode": "MULTI_DRONE_ALERT_DEMO",
+  "randomSeed": 13579,
+  "area": {
+    "centerLat": 49.8397,
+    "centerLon": 24.0297,
+    "maxRadiusM": 2400
+  },
+  "geofences": [
+    {
+      "id": "demo-safe-circle",
+      "name": "Demo Safe Operating Circle",
+      "type": "CIRCLE",
+      "centerLat": 49.8397,
+      "centerLon": 24.0297,
+      "radiusM": 1600
+    }
+  ],
+  "drones": [
+    {
+      "missionId": "mission-alert-001",
+      "droneId": "uav-001",
+      "callsign": "UAV Alpha",
+      "typeProfileId": "LIGHT_QUAD_RECON",
+      "start": {
+        "lat": 49.8397,
+        "lon": 24.0297,
+        "altitudeM": 110,
+        "headingDeg": 70,
+        "speedMps": 12,
+        "batteryPct": 84
+      }
+    },
+    {
+      "missionId": "mission-alert-002",
+      "droneId": "uav-002",
+      "callsign": "UAV Bravo",
+      "typeProfileId": "HEXA_HEAVY_INSPECTION",
+      "start": {
+        "lat": 49.842,
+        "lon": 24.031,
+        "altitudeM": 90,
+        "headingDeg": 150,
+        "speedMps": 9,
+        "batteryPct": 79
+      }
+    },
+    {
+      "missionId": "mission-alert-003",
+      "droneId": "uav-003",
+      "callsign": "UAV Charlie",
+      "typeProfileId": "FIXED_WING_SURVEY",
+      "start": {
+        "lat": 49.8379,
+        "lon": 24.0278,
+        "altitudeM": 190,
+        "headingDeg": 30,
+        "speedMps": 22,
+        "batteryPct": 88
+      }
+    },
+    {
+      "missionId": "mission-alert-004",
+      "droneId": "uav-004",
+      "callsign": "UAV Delta",
+      "typeProfileId": "VTOL_FIXED_WING_MAPPING",
+      "start": {
+        "lat": 49.8412,
+        "lon": 24.0267,
+        "altitudeM": 150,
+        "headingDeg": 240,
+        "speedMps": 18,
+        "batteryPct": 91
+      }
+    },
+    {
+      "missionId": "mission-alert-005",
+      "droneId": "uav-005",
+      "callsign": "UAV Echo",
+      "typeProfileId": "RELAY_UAV_SIM",
+      "start": {
+        "lat": 49.8368,
+        "lon": 24.033,
+        "altitudeM": 220,
+        "headingDeg": 310,
+        "speedMps": 12,
+        "batteryPct": 86
+      }
+    }
+  ],
+  "forcedEventsByDrone": {
+    "uav-001": [
+      {
+        "atSecond": 10,
+        "type": "BATTERY_DROP",
+        "targetBatteryPct": 24
+      }
+    ],
+    "uav-002": [
+      {
+        "atSecond": 20,
+        "type": "LOW_SIGNAL",
+        "durationSec": 35,
+        "targetSignalQualityPct": 32
+      }
+    ],
+    "uav-003": [
+      {
+        "atSecond": 30,
+        "type": "HIGH_TEMPERATURE",
+        "durationSec": 40,
+        "targetTemperatureC": 86
+      }
+    ],
+    "uav-004": [
+      {
+        "atSecond": 40,
+        "type": "GPS_WEAK",
+        "durationSec": 35,
+        "targetGpsSatellites": 3
+      }
+    ],
+    "uav-005": [
+      {
+        "atSecond": 50,
+        "type": "GEOFENCE_BREACH",
+        "durationSec": 45,
+        "targetLat": 49.8576,
+        "targetLon": 24.0297
+      }
+    ]
+  }
+}

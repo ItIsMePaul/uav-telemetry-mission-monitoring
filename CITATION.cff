@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+title: "UAV Telemetry Mission Monitoring"
+type: software
+authors:
+  - family-names: "Yurchyshyn"
+    given-names: "Pavlo"
+abstract: "A simulation-only real-time UAV telemetry monitoring system with a Python simulator, NestJS backend, PostgreSQL persistence, Socket.IO events, and Flutter Web dashboard."
+license: MIT

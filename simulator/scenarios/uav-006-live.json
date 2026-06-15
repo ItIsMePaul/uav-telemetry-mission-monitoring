@@ -1,0 +1,43 @@
+{
+  "backendUrl": "http://localhost:3000",
+  "updateIntervalMs": 1000,
+  "mode": "SINGLE_RANDOM",
+  "randomSeed": 66006,
+  "area": {
+    "centerLat": 49.8397,
+    "centerLon": 24.0297,
+    "maxRadiusM": 2200
+  },
+  "drones": [
+    {
+      "missionId": "mission-live-006",
+      "droneId": "uav-006",
+      "callsign": "UAV Foxtrot",
+      "typeProfileId": "RANDOM",
+      "start": {
+        "lat": 49.8369,
+        "lon": 24.0344,
+        "altitudeM": 120,
+        "headingDeg": 315,
+        "speedMps": 12,
+        "batteryPct": 93
+      }
+    }
+  ],
+  "forcedEventsByDrone": {
+    "uav-006": [
+      {
+        "atSecond": 55,
+        "type": "LOW_SIGNAL",
+        "durationSec": 20,
+        "targetSignalQualityPct": 38
+      },
+      {
+        "atSecond": 95,
+        "type": "RECOVER_SIGNAL",
+        "targetSignalQualityPct": 96,
+        "targetGpsSatellites": 14
+      }
+    ]
+  }
+}

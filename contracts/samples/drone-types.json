@@ -1,0 +1,188 @@
+[
+  {
+    "id": "MICRO_QUAD_TRAINER",
+    "displayName": "Micro Quad Trainer",
+    "platformType": "MICRO_QUAD",
+    "roleProfile": "TRAINING",
+    "payloadProfile": "TELEMETRY_ONLY",
+    "capabilities": {
+      "hoverCapable": true,
+      "verticalTakeoff": true,
+      "fixedWingCruise": false,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 5,
+      "maxAltitudeM": 120,
+      "minSpeedMps": 0,
+      "cruiseSpeedMps": 6,
+      "maxSpeedMps": 12,
+      "maxTurnRateDegPerSec": 25,
+      "maxClimbRateMps": 2.5,
+      "maxDescentRateMps": 2,
+      "maxAccelerationMps2": 4,
+      "nominalEnduranceMin": 12
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.045,
+      "speedDrainFactor": 0.0024,
+      "climbDrainFactor": 0.018,
+      "payloadDrainFactor": 0.9
+    }
+  },
+  {
+    "id": "LIGHT_QUAD_RECON",
+    "displayName": "Light Quad Recon",
+    "platformType": "MULTIROTOR_QUAD",
+    "roleProfile": "MONITORING",
+    "payloadProfile": "RGB_CAMERA",
+    "capabilities": {
+      "hoverCapable": true,
+      "verticalTakeoff": true,
+      "fixedWingCruise": false,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 20,
+      "maxAltitudeM": 300,
+      "minSpeedMps": 0,
+      "cruiseSpeedMps": 12,
+      "maxSpeedMps": 22,
+      "maxTurnRateDegPerSec": 35,
+      "maxClimbRateMps": 3,
+      "maxDescentRateMps": 2.5,
+      "maxAccelerationMps2": 3,
+      "nominalEnduranceMin": 30
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.025,
+      "speedDrainFactor": 0.0018,
+      "climbDrainFactor": 0.014,
+      "payloadDrainFactor": 1.0
+    }
+  },
+  {
+    "id": "HEXA_HEAVY_INSPECTION",
+    "displayName": "Hexa Heavy Inspection",
+    "platformType": "MULTIROTOR_HEXA",
+    "roleProfile": "INSPECTION",
+    "payloadProfile": "THERMAL_CAMERA",
+    "capabilities": {
+      "hoverCapable": true,
+      "verticalTakeoff": true,
+      "fixedWingCruise": false,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 20,
+      "maxAltitudeM": 250,
+      "minSpeedMps": 0,
+      "cruiseSpeedMps": 9,
+      "maxSpeedMps": 18,
+      "maxTurnRateDegPerSec": 18,
+      "maxClimbRateMps": 2.5,
+      "maxDescentRateMps": 2,
+      "maxAccelerationMps2": 2,
+      "nominalEnduranceMin": 25
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.035,
+      "speedDrainFactor": 0.0021,
+      "climbDrainFactor": 0.017,
+      "payloadDrainFactor": 1.25
+    }
+  },
+  {
+    "id": "FIXED_WING_SURVEY",
+    "displayName": "Fixed Wing Survey",
+    "platformType": "FIXED_WING",
+    "roleProfile": "SURVEY",
+    "payloadProfile": "MULTISPECTRAL_CAMERA",
+    "capabilities": {
+      "hoverCapable": false,
+      "verticalTakeoff": false,
+      "fixedWingCruise": true,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 50,
+      "maxAltitudeM": 1000,
+      "minSpeedMps": 12,
+      "cruiseSpeedMps": 22,
+      "maxSpeedMps": 35,
+      "maxTurnRateDegPerSec": 7,
+      "maxClimbRateMps": 2,
+      "maxDescentRateMps": 2,
+      "maxAccelerationMps2": 1.5,
+      "nominalEnduranceMin": 90
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.012,
+      "speedDrainFactor": 0.0009,
+      "climbDrainFactor": 0.01,
+      "payloadDrainFactor": 1.1
+    }
+  },
+  {
+    "id": "VTOL_FIXED_WING_MAPPING",
+    "displayName": "VTOL Fixed Wing Mapping",
+    "platformType": "VTOL_FIXED_WING",
+    "roleProfile": "MAPPING",
+    "payloadProfile": "LIGHT_LIDAR",
+    "capabilities": {
+      "hoverCapable": true,
+      "verticalTakeoff": true,
+      "fixedWingCruise": true,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 30,
+      "maxAltitudeM": 800,
+      "minSpeedMps": 0,
+      "cruiseSpeedMps": 18,
+      "maxSpeedMps": 30,
+      "maxTurnRateDegPerSec": 12,
+      "maxClimbRateMps": 2.5,
+      "maxDescentRateMps": 2.5,
+      "maxAccelerationMps2": 2,
+      "nominalEnduranceMin": 60
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.018,
+      "speedDrainFactor": 0.0012,
+      "climbDrainFactor": 0.015,
+      "payloadDrainFactor": 1.2
+    }
+  },
+  {
+    "id": "RELAY_UAV_SIM",
+    "displayName": "Relay UAV Simulation",
+    "platformType": "RELAY_UAV",
+    "roleProfile": "RELAY",
+    "payloadProfile": "TELEMETRY_ONLY",
+    "capabilities": {
+      "hoverCapable": false,
+      "verticalTakeoff": false,
+      "fixedWingCruise": true,
+      "supportsLoiter": true
+    },
+    "limits": {
+      "minAltitudeM": 100,
+      "maxAltitudeM": 600,
+      "minSpeedMps": 6,
+      "cruiseSpeedMps": 12,
+      "maxSpeedMps": 20,
+      "maxTurnRateDegPerSec": 6,
+      "maxClimbRateMps": 2,
+      "maxDescentRateMps": 2,
+      "maxAccelerationMps2": 1.8,
+      "nominalEnduranceMin": 70
+    },
+    "batteryModel": {
+      "baseDrainPctPerSec": 0.014,
+      "speedDrainFactor": 0.001,
+      "climbDrainFactor": 0.011,
+      "payloadDrainFactor": 1.0
+    }
+  }
+]
